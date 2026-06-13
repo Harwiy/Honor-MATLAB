@@ -11,13 +11,14 @@ delta_t = t(2)-t(1);
 x1 = heaviside(t) - heaviside(t-1);
 x2 = heaviside(t) - heaviside(t-1) + 2*(heaviside(t-1) - heaviside(t-2));
 
-figure;
+figure('Name','时域','Position',[100,100,800,600]);
 subplot(3,1,1);
 plot(t,x1,'r','LineWidth',2);
 title('原始信号x1(t)');
 xlabel('t');
 ylabel('x1(t)');
 xlim([-3,3]);
+ylim([0,2]);
 grid on;
 
 subplot(3,1,2);
@@ -30,7 +31,7 @@ grid on;
 
 % 时域计算互相关
 
-[Value , Step] = xcorr(x1 , x2);
+[Value , Step] = xcorr(x1 , x2 );
 R = Value * delta_t;
 tau = Step * delta_t;
 
@@ -72,7 +73,7 @@ Rww = Aw1 .*conj(Aw2);
 
 
 %绘图
-figure;
+figure('Name','频域','Position',[600,300,800,600]);
 u = tiledlayout(3,2);
 
 nexttile;
@@ -91,13 +92,13 @@ nexttile([1,2]);
 plot(w,abs(Rww),'LineWidth',2);
 title('|x1(w)x2*(w)|');
 xlabel('w');
-xlim([-50,50]);
+xlim([-10,10]);
 
 nexttile([1,2]);
-plot(w,abs(Rww),'LineWidth',2);
+plot(w,abs(Rw),'LineWidth',2);
 title('|R(w)|');
 xlabel('w');
-xlim([-50,50]);
+xlim([-10,10]);
 
 
 
